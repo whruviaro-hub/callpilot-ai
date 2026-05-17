@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CallPilot AI - Analise de reuniao</title>
+    <meta
+      name="description"
+      content="Primeira versao do CallPilot AI para transformar reunioes comerciais em resumo, proximos passos e dicas."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="app-body">
+    <header class="app-topbar">
+      <a class="brand" href="index.html" aria-label="Voltar para CallPilot AI">
+        <span class="brand-mark">C</span>
+        <span>CallPilot AI</span>
+      </a>
+      <a class="nav-cta" href="index.html">Voltar para site</a>
+    </header>
+
+    <main class="app-shell">
+      <section class="workspace">
+        <div class="input-panel">
+          <p class="eyebrow">MVP inicial</p>
+          <h1>Analisar reunião comercial</h1>
+          <p class="app-intro">
+            Cole a transcrição, anotação ou resumo bruto da conversa. Esta primeira versão gera um plano comercial organizado para validar o fluxo.
+          </p>
+
+          <label class="field">
+            Nome do cliente
+            <input id="clientName" type="text" placeholder="Ex: Clínica Alfa">
+          </label>
+
+          <label class="field">
+            Momento da venda
+            <select id="dealStage">
+              <option value="primeiro contato">Primeiro contato</option>
+              <option value="diagnostico">Diagnóstico</option>
+              <option value="proposta">Proposta enviada</option>
+              <option value="negociacao">Negociação</option>
+              <option value="fechamento">Fechamento</option>
+            </select>
+          </label>
+
+          <label class="field">
+            Texto da reunião
+            <textarea id="meetingText" rows="12" placeholder="Cole aqui a conversa, transcrição ou suas anotações da reunião..."></textarea>
+          </label>
+
+          <div class="voice-panel">
+            <div>
+              <h3>Gravar voz</h3>
+              <p id="voiceStatus">Use no Chrome para gravar e tentar transcrever ao vivo.</p>
+            </div>
+            <div class="voice-actions">
+              <button id="startRecordingButton" class="button primary" type="button">Iniciar gravação</button>
+              <button id="stopRecordingButton" class="button secondary" type="button" disabled>Parar</button>
+            </div>
+            <audio id="recordedAudio" controls hidden></audio>
+          </div>
+
+          <label class="field">
+            Enviar áudio gravado
+            <input id="audioUpload" type="file" accept="audio/*,video/*">
+          </label>
+
+          <div class="app-actions">
+            <button id="analyzeButton" class="button primary" type="button">Analisar reunião</button>
+            <button id="clearButton" class="button secondary" type="button">Limpar</button>
+          </div>
+        </div>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Plano gerado</p>
+              <h2 id="resultTitle">Aguardando reunião</h2>
+            </div>
+            <strong id="scoreBadge">--/10</strong>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <p>Depois de analisar, o resultado aparece aqui com resumo, dores, objeções, próximos passos e follow-up.</p>
+          </div>
+
+          <div id="analysisResult" class="analysis-result" hidden>
+            <article>
+              <h3>Resumo executivo</h3>
+              <p id="summaryText"></p>
+            </article>
+            <article>
+              <h3>Dores identificadas</h3>
+              <ul id="painList"></ul>
+            </article>
+            <article>
+              <h3>Objeções e riscos</h3>
+              <ul id="riskList"></ul>
+            </article>
+            <article>
+              <h3>Próximos passos</h3>
+              <ol id="nextSteps"></ol>
+            </article>
+            <article>
+              <h3>Dica comercial</h3>
+              <p id="salesTip"></p>
+            </article>
+            <article>
+              <h3>Follow-up pronto</h3>
+              <textarea id="followUpText" rows="7" readonly></textarea>
+              <button id="copyButton" class="button secondary" type="button">Copiar follow-up</button>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
